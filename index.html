@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHaven | Next-Gen Tech Shop</title>
+    <meta name="description" content="Shop the latest in tech with TechHaven. Laptops, Phones, Gaming, Audio and more. Free shipping on orders over $100.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-msg">Item added to cart!</span>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="logo" onclick="scrollToTop()">&#x26A1; TechHaven</div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#shop" onclick="closeMenu()">Shop</a></li>
+            <li><a href="#categories-section" onclick="closeMenu()">Categories</a></li>
+            <li><a href="#footer" onclick="closeMenu()">Support</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="cart-icon" id="open-cart" title="View Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content fade-in">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> New Arrivals 2025</div>
+        <h1>Future Tech,<br><span class="gradient-text">Delivered Today.</span></h1>
+        <p>Experience the next generation of electronics with our curated selection of premium devices and accessories.</p>
+        <div class="hero-btns">
+            <a href="#shop" class="btn btn-primary"><i class="fas fa-store"></i> Explore Shop</a>
+            <a href="#categories-section" class="btn btn-outline">Browse Categories</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><strong>25+</strong><span>Products</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>5★</strong><span>Rating</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>Free</strong><span>Shipping</span></div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="glow-ring"></div>
+        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&q=85" alt="Featured Tech" class="hero-img" onerror="this.src='https://placehold.co/600x400/0a0b10/00f2fe?text=TechHaven'">
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="container" id="categories-section">
+    <div class="section-header">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of premium tech products</p>
+    </div>
+    <div class="categories-grid">
+        <div class="cat-card" onclick="filterByCategory('laptops')">
+            <div class="cat-icon"><i class="fas fa-laptop"></i></div>
+            <h3>Laptops</h3>
+            <span>5 Products</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('phones')">
+            <div class="cat-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Smartphones</h3>
+            <span>5 Products</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('gaming')">
+            <div class="cat-icon"><i class="fas fa-gamepad"></i></div>
+            <h3>Gaming</h3>
+            <span>5 Products</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('audio')">
+            <div class="cat-icon"><i class="fas fa-headphones"></i></div>
+            <h3>Audio</h3>
+            <span>5 Products</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('accessories')">
+            <div class="cat-icon"><i class="fas fa-gem"></i></div>
+            <h3>Accessories</h3>
+            <span>7 Products</span>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="container" id="shop">
+    <div class="section-header">
+        <h2>All Products</h2>
+        <p>25+ items across all categories — filter to find what you need</p>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-section">
+        <div class="category-pills" id="category-filters">
+            <button class="pill active" data-category="all">All</button>
+            <button class="pill" data-category="laptops"><i class="fas fa-laptop"></i> Laptops</button>
+            <button class="pill" data-category="phones"><i class="fas fa-mobile-alt"></i> Phones</button>
+            <button class="pill" data-category="gaming"><i class="fas fa-gamepad"></i> Gaming</button>
+            <button class="pill" data-category="audio"><i class="fas fa-headphones"></i> Audio</button>
+            <button class="pill" data-category="accessories"><i class="fas fa-gem"></i> Accessories</button>
+        </div>
+
+        <div class="filter-controls">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search products...">
+            </div>
+            <div class="price-filter">
+                <label for="price-range">Max: <span class="price-tag">$<span id="price-display">3000</span></span></label>
+                <input type="range" id="price-range" min="0" max="3000" step="50" value="3000">
+            </div>
+            <div class="sort-filter">
+                <label for="sort-select"><i class="fas fa-sort"></i></label>
+                <select id="sort-select">
+                    <option value="default">Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A–Z</option>
+                    <option value="name-desc">Name: Z–A</option>
+                    <option value="rating-desc">Top Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-bar">
+            <span id="results-count">Showing 25 products</span>
+            <button id="clear-filters" class="clear-btn">Clear Filters</button>
+        </div>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+        <!-- Injected by JS -->
+    </div>
+</section>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- Cart / Checkout Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span id="sidebar-title">Your Cart</span>
+        <button class="close-btn" id="close-cart" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Cart View -->
+    <div id="cart-view" class="sidebar-body">
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag empty-icon"></i>
+                <p>Your cart is empty.</p>
+                <a href="#shop" class="btn btn-primary btn-sm" onclick="closeSidebar()">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <div class="cart-total-row small-text">
+                <span>Shipping</span>
+                <span id="shipping-cost">Free</span>
+            </div>
+            <div class="cart-total-row grand">
+                <span>Total</span>
+                <span id="cart-grand-total">$0.00</span>
+            </div>
+            <button class="btn btn-primary full-width" id="checkout-btn">
+                <i class="fas fa-lock"></i> Secure Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout View -->
+    <div id="checkout-view" class="sidebar-body" style="display:none;">
+        <form id="checkout-form" class="checkout-form" novalidate>
+            <h3 class="form-section-title"><i class="fas fa-user"></i> Personal Details</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="f-name">Full Name *</label>
+                    <input type="text" id="f-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="f-phone">Phone *</label>
+                    <input type="tel" id="f-phone" placeholder="+1 555 000 0000" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="f-email">Email *</label>
+                <input type="email" id="f-email" placeholder="john@example.com" required>
+            </div>
+
+            <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Shipping Address</h3>
+            <div class="form-group">
+                <label for="f-address">Street Address *</label>
+                <input type="text" id="f-address" placeholder="123 Main Street" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="f-city">City *</label>
+                    <input type="text" id="f-city" placeholder="New York" required>
+                </div>
+                <div class="form-group">
+                    <label for="f-zip">ZIP Code *</label>
+                    <input type="text" id="f-zip" placeholder="10001" required>
+                </div>
+            </div>
+
+            <h3 class="form-section-title"><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-options">
+                <div class="payment-option selected" data-method="cod" id="pay-cod">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <strong>Cash on Delivery</strong>
+                        <small>Pay when you receive</small>
+                    </div>
+                </div>
+                <div class="payment-option" data-method="card" id="pay-card">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <strong>Card Payment</strong>
+                        <small>Visa, Mastercard, Amex</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-details" style="display:none;">
+                <div class="form-group">
+                    <label for="card-num">Card Number *</label>
+                    <input type="text" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-exp">Expiry *</label>
+                        <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvv">CVV *</label>
+                        <input type="text" id="card-cvv" placeholder="123" maxlength="4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary-mini">
+                <div class="cart-total-row">
+                    <span>Order Total</span>
+                    <span class="final-price">$0.00</span>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button type="button" class="btn btn-outline" id="back-to-cart">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Place Order
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view" class="sidebar-body success-body" style="display:none;">
+        <div class="success-content">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Order Placed!</h2>
+            <p>Thank you for shopping at <strong>TechHaven</strong>. Your order is being processed and will be delivered soon.</p>
+            <div class="order-num">Order #<span id="order-number">TH00001</span></div>
+            <button class="btn btn-primary" onclick="continueShoppingReset()">
+                <i class="fas fa-store"></i> Continue Shopping
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="logo">&#x26A1; TechHaven</div>
+            <p>Your one-stop destination for premium tech products. Quality, speed, and trust — delivered.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="#" onclick="filterByCategory('laptops')">Laptops</a></li>
+                <li><a href="#" onclick="filterByCategory('phones')">Smartphones</a></li>
+                <li><a href="#" onclick="filterByCategory('gaming')">Gaming</a></li>
+                <li><a href="#" onclick="filterByCategory('audio')">Audio</a></li>
+                <li><a href="#" onclick="filterByCategory('accessories')">Accessories</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Track Order</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Contact</h4>
+            <ul>
+                <li><i class="fas fa-envelope"></i> support@techhaven.com</li>
+                <li><i class="fas fa-phone"></i> +1 (800) TECH-NOW</li>
+                <li><i class="fas fa-map-marker-alt"></i> 123 Tech Lane, NY</li>
+                <li><i class="fas fa-clock"></i> Mon–Fri 9am–6pm</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer Contact Form -->
+    <div class="footer-contact-section">
+        <div class="footer-contact-inner">
+            <div class="footer-contact-text">
+                <div class="footer-contact-badge"><i class="fas fa-envelope-open-text"></i> Get In Touch</div>
+                <h3>Send Us a Message</h3>
+                <p>Have a question or need help? We reply within 24 hours.</p>
+                <ul class="footer-contact-perks">
+                    <li><i class="fas fa-check-circle"></i> Fast response time</li>
+                    <li><i class="fas fa-check-circle"></i> Expert tech support</li>
+                    <li><i class="fas fa-check-circle"></i> Order tracking help</li>
+                </ul>
+            </div>
+            <form class="footer-msg-form" id="footer-contact-form" onsubmit="sendFooterMessage(event)">
+                <div class="footer-form-row">
+                    <div class="footer-form-group">
+                        <label for="fc-name"><i class="fas fa-user"></i></label>
+                        <input type="text" id="fc-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="footer-form-group">
+                        <label for="fc-email"><i class="fas fa-envelope"></i></label>
+                        <input type="email" id="fc-email" placeholder="Email Address" required>
+                    </div>
+                </div>
+                <div class="footer-form-group">
+                    <label for="fc-subject"><i class="fas fa-tag"></i></label>
+                    <input type="text" id="fc-subject" placeholder="Subject (optional)">
+                </div>
+                <div class="footer-form-group">
+                    <label for="fc-message"><i class="fas fa-comment-dots"></i></label>
+                    <textarea id="fc-message" placeholder="Type your message here..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width" id="footer-send-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2025 TechHaven. All rights reserved.</span>
+        <div class="payment-badges">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-amex"></i>
+            <i class="fab fa-cc-paypal"></i>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
